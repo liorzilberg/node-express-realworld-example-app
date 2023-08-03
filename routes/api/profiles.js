@@ -26,6 +26,16 @@ router.get('/:username', auth.optional, function(req, res, next){
   }
 });
 
+router .get('/:username/followers', auth.optional, function(req, res, next){
+    Promise.resolve(req.payload ? User.findById(req.payload.id) : null).then(function(user){
+        return req.profile.followers().then(function(followers){
+        return res.json({followers: followers.map(function(follower){
+            return follower.toProfileJSONFor(user);
+        })});
+        });
+    }).catch(next);
+}
+
 router.post('/:username/follow', auth.required, function(req, res, next){
   var profileId = req.profile._id;
 
