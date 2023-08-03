@@ -16,4 +16,6 @@ CommentSchema.methods.toJSONFor = function(user){
   };
 };
 
+CommentSchema = mongoose.model('Comment', CommentSchema);
+
 mongoose.model('Comment', CommentSchema);
